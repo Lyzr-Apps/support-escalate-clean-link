@@ -1,0 +1,53 @@
+{
+  "agent_name": "HubSpot Context Agent",
+  "agent_id": "696a86679ea90559bbf3f27d",
+  "agent_purpose": "custom",
+  "description": "Returns customer context from HubSpot including profile, interaction history, tickets, and insights",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "customer_profile": "null",
+      "interaction_history": [
+        "any"
+      ],
+      "previous_tickets": [
+        "any"
+      ],
+      "insights": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "customer_profile": null,
+      "interaction_history": [],
+      "previous_tickets": [],
+      "insights": "Unable to retrieve data due to tool accessibility issues."
+    },
+    "metadata": {
+      "agent_name": "HubSpot Context Agent",
+      "timestamp": "2024-06-13T02:10:22Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-16T18:44:22.869400",
+  "test_message_used": "Provide a sample response",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "customer_profile": null,
+      "interaction_history": [],
+      "previous_tickets": [],
+      "insights": "Unable to retrieve data due to tool accessibility issues."
+    },
+    "metadata": {
+      "agent_name": "HubSpot Context Agent",
+      "timestamp": "2024-06-13T02:10:22Z"
+    }
+  },
+  "test_passed": true
+}

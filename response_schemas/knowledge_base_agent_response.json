@@ -1,0 +1,59 @@
+{
+  "agent_name": "Knowledge Base Agent",
+  "agent_id": "696a8554a5272eccb326d015",
+  "agent_purpose": "research",
+  "description": "Returns answers from support documentation with sources, confidence scores, and related topics",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "answer": "string",
+      "sources": [
+        "any"
+      ],
+      "confidence": "number",
+      "related_topics": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "answer": "Sorry, I could not find information on upgrading your subscription plan in the current knowledge base. Please contact support for further assistance.",
+      "sources": [],
+      "confidence": 0.0,
+      "related_topics": [
+        "billing procedures",
+        "subscription management"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Knowledge Base Agent",
+      "timestamp": "2024-06-18T20:21:07Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-16T18:44:14.066454",
+  "test_message_used": "Research a sample topic for testing",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "answer": "Sorry, I could not find information on upgrading your subscription plan in the current knowledge base. Please contact support for further assistance.",
+      "sources": [],
+      "confidence": 0.0,
+      "related_topics": [
+        "billing procedures",
+        "subscription management"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Knowledge Base Agent",
+      "timestamp": "2024-06-18T20:21:07Z"
+    }
+  },
+  "test_passed": true
+}

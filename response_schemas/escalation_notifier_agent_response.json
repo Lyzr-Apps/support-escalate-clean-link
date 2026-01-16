@@ -1,0 +1,70 @@
+{
+  "agent_name": "Escalation Notifier Agent",
+  "agent_id": "696a8684a5272eccb326d028",
+  "agent_purpose": "custom",
+  "description": "Returns escalation email details including status, category, sentiment, and recommended actions",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "email_sent": "boolean",
+      "recipient": "string",
+      "subject": "string",
+      "issue_category": "string",
+      "customer_sentiment": "string",
+      "recommended_actions": [
+        "string"
+      ],
+      "priority": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "email_sent": true,
+      "recipient": "support@company.com",
+      "subject": "[ESCALATION] Billing - Sarah Johnson",
+      "issue_category": "billing",
+      "customer_sentiment": "frustrated",
+      "recommended_actions": [
+        "Verify the $299 charge details in the customer\u2019s billing history",
+        "Contact the customer to explain findings and initiate refund if the charge is proven incorrect",
+        "Update the customer on escalation status and expected resolution timeline",
+        "Consider offering goodwill gesture due to customer frustration and long conversation duration"
+      ],
+      "priority": "high"
+    },
+    "metadata": {
+      "agent_name": "Escalation Notifier Agent",
+      "timestamp": "2024-06-13T10:15:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-16T18:44:40.109982",
+  "test_message_used": "Provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "email_sent": true,
+      "recipient": "support@company.com",
+      "subject": "[ESCALATION] Billing - Sarah Johnson",
+      "issue_category": "billing",
+      "customer_sentiment": "frustrated",
+      "recommended_actions": [
+        "Verify the $299 charge details in the customer\u2019s billing history",
+        "Contact the customer to explain findings and initiate refund if the charge is proven incorrect",
+        "Update the customer on escalation status and expected resolution timeline",
+        "Consider offering goodwill gesture due to customer frustration and long conversation duration"
+      ],
+      "priority": "high"
+    },
+    "metadata": {
+      "agent_name": "Escalation Notifier Agent",
+      "timestamp": "2024-06-13T10:15:00Z"
+    }
+  },
+  "test_passed": true
+}

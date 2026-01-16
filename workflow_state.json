@@ -1,0 +1,66 @@
+{
+  "workflow_created": true,
+  "agents": {
+    "Voice Support Coordinator": {
+      "agent_id": "696a86a59ea90559bbf3f28a",
+      "type": "manager",
+      "status": "created",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.3,
+      "managed_agents": [
+        "696a8554a5272eccb326d015",
+        "696a86679ea90559bbf3f27d",
+        "696a8684a5272eccb326d028"
+      ]
+    },
+    "Knowledge Base Agent": {
+      "agent_id": "696a8554a5272eccb326d015",
+      "type": "sub-agent",
+      "status": "created",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.2,
+      "has_knowledge_base": true,
+      "rag_id": "696a8547091c20f43ed34bf8"
+    },
+    "HubSpot Context Agent": {
+      "agent_id": "696a86679ea90559bbf3f27d",
+      "type": "sub-agent",
+      "status": "created",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.2,
+      "integrations": ["hubspot"]
+    },
+    "Escalation Notifier Agent": {
+      "agent_id": "696a8684a5272eccb326d028",
+      "type": "independent",
+      "status": "created",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.2,
+      "integrations": ["gmail"]
+    }
+  },
+  "knowledge_bases": {
+    "Support Documentation KB": {
+      "rag_id": "696a8547091c20f43ed34bf8",
+      "rag_name": "supportdocumentationkbru1x",
+      "status": "created"
+    }
+  },
+  "response_schemas": {
+    "Voice Support Coordinator": "response_schemas/voice_support_coordinator_response.json",
+    "Knowledge Base Agent": "response_schemas/knowledge_base_agent_response.json",
+    "HubSpot Context Agent": "response_schemas/hubspot_context_agent_response.json",
+    "Escalation Notifier Agent": "response_schemas/escalation_notifier_agent_response.json"
+  },
+  "workflow": {
+    "nodes": 6,
+    "edges": 7,
+    "file": "workflow.json"
+  },
+  "created_at": "2026-01-16T00:00:00Z",
+  "last_updated": "2026-01-16T00:00:00Z"
+}

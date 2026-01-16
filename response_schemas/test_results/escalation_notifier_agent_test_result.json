@@ -1,0 +1,31 @@
+{
+  "agent_name": "Escalation Notifier Agent",
+  "agent_id": "696a8684a5272eccb326d028",
+  "test_message": "Send escalation email for unresolved billing dispute. Customer: Sarah Johnson (sarah.j@example.com), Issue: Incorrect charge of $299, Sentiment: Frustrated, Conversation: 15 minutes, Category: Billing",
+  "expected_purpose": "assistant",
+  "timestamp": "2026-01-16T18:44:40.107443",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "email_sent": true,
+      "recipient": "support@company.com",
+      "subject": "[ESCALATION] Billing - Sarah Johnson",
+      "issue_category": "billing",
+      "customer_sentiment": "frustrated",
+      "recommended_actions": [
+        "Verify the $299 charge details in the customer\u2019s billing history",
+        "Contact the customer to explain findings and initiate refund if the charge is proven incorrect",
+        "Update the customer on escalation status and expected resolution timeline",
+        "Consider offering goodwill gesture due to customer frustration and long conversation duration"
+      ],
+      "priority": "high"
+    },
+    "metadata": {
+      "agent_name": "Escalation Notifier Agent",
+      "timestamp": "2024-06-13T10:15:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"email_sent\": true,\n    \"recipient\": \"support@company.com\",\n    \"subject\": \"[ESCALATION] Billing - Sarah Johnson\",\n    \"issue_category\": \"billing\",\n    \"customer_sentiment\": \"frustrated\",\n    \"recommended_actions\": [\n      \"Verify the $299 charge details in the customer\u2019s billing history\",\n      \"Contact the customer to explain findings and initiate refund if the charge is proven incorrect\",\n      \"Update the customer on escalation status and expected resolution timeline\",\n      \"Consider offering goodwill gesture due to customer frustration and long conversation duration\"\n    ],\n    \"priority\": \"high\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Escalation Notifier Agent\",\n    \"timestamp\": \"2024-06-13T10:15:00Z\"\n  }\n}"
+}

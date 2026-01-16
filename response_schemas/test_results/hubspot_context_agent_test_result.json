@@ -1,0 +1,23 @@
+{
+  "agent_name": "HubSpot Context Agent",
+  "agent_id": "696a86679ea90559bbf3f27d",
+  "test_message": "Retrieve customer information for john.doe@example.com",
+  "expected_purpose": "assistant",
+  "timestamp": "2026-01-16T18:44:22.868324",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "error",
+    "result": {
+      "customer_profile": null,
+      "interaction_history": [],
+      "previous_tickets": [],
+      "insights": "Unable to retrieve data due to tool accessibility issues."
+    },
+    "metadata": {
+      "agent_name": "HubSpot Context Agent",
+      "timestamp": "2024-06-13T02:10:22Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"error\",\n  \"result\": {\n    \"customer_profile\": null,\n    \"interaction_history\": [],\n    \"previous_tickets\": [],\n    \"insights\": \"Unable to retrieve data due to tool accessibility issues.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"HubSpot Context Agent\",\n    \"timestamp\": \"2024-06-13T02:10:22Z\"\n  }\n}"
+}

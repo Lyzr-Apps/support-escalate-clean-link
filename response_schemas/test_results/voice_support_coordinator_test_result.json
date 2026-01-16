@@ -1,0 +1,32 @@
+{
+  "agent_name": "Voice Support Coordinator",
+  "agent_id": "696a86a59ea90559bbf3f28a",
+  "test_message": "I'm having trouble understanding my latest invoice. Can you help me understand the charges?",
+  "expected_purpose": "assistant",
+  "timestamp": "2026-01-16T18:44:11.647308",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "voice_response": "I'm here to help you understand your latest invoice charges. To assist you more specifically, could you please provide your email address, company name, or HubSpot contact ID? This will help me retrieve your invoice details and give you a complete breakdown of the charges. In the meantime, typical invoices contain line items such as monthly subscription fees, usage charges, taxes, and any applicable discounts, but I\u2019ll be able to clarify everything once I access your account.",
+      "actions_taken": [
+        "Queried knowledge base for invoice explanations",
+        "Attempted to retrieve latest invoice and charge breakdown from customer context"
+      ],
+      "agents_used": [
+        "Knowledge Base Agent",
+        "HubSpot Context Agent"
+      ],
+      "escalation_triggered": false,
+      "escalation_reason": null,
+      "conversation_state": "ongoing",
+      "next_steps": "Request customer identifier to retrieve invoice details and provide personalized charge explanations."
+    },
+    "metadata": {
+      "agent_name": "Voice Support Coordinator",
+      "timestamp": "2024-06-13T23:44:11Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"voice_response\": \"I'm here to help you understand your latest invoice charges. To assist you more specifically, could you please provide your email address, company name, or HubSpot contact ID? This will help me retrieve your invoice details and give you a complete breakdown of the charges. In the meantime, typical invoices contain line items such as monthly subscription fees, usage charges, taxes, and any applicable discounts, but I\u2019ll be able to clarify everything once I access your account.\",\n    \"actions_taken\": [\n      \"Queried knowledge base for invoice explanations\",\n      \"Attempted to retrieve latest invoice and charge breakdown from customer context\"\n    ],\n    \"agents_used\": [\n      \"Knowledge Base Agent\",\n      \"HubSpot Context Agent\"\n    ],\n    \"escalation_triggered\": false,\n    \"escalation_reason\": null,\n    \"conversation_state\": \"ongoing\",\n    \"next_steps\": \"Request customer identifier to retrieve invoice details and provide personalized charge explanations.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Voice Support Coordinator\",\n    \"timestamp\": \"2024-06-13T23:44:11Z\"\n  }\n}"
+}

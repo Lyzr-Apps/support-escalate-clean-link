@@ -1,0 +1,74 @@
+{
+  "agent_name": "Voice Support Coordinator",
+  "agent_id": "696a86a59ea90559bbf3f28a",
+  "agent_purpose": "manager",
+  "description": "Returns orchestrated voice support response with actions taken, agents used, escalation status, and conversation state",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "voice_response": "string",
+      "actions_taken": [
+        "string"
+      ],
+      "agents_used": [
+        "string"
+      ],
+      "escalation_triggered": "boolean",
+      "escalation_reason": "null",
+      "conversation_state": "string",
+      "next_steps": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "voice_response": "I'm here to help you understand your latest invoice charges. To assist you more specifically, could you please provide your email address, company name, or HubSpot contact ID? This will help me retrieve your invoice details and give you a complete breakdown of the charges. In the meantime, typical invoices contain line items such as monthly subscription fees, usage charges, taxes, and any applicable discounts, but I\u2019ll be able to clarify everything once I access your account.",
+      "actions_taken": [
+        "Queried knowledge base for invoice explanations",
+        "Attempted to retrieve latest invoice and charge breakdown from customer context"
+      ],
+      "agents_used": [
+        "Knowledge Base Agent",
+        "HubSpot Context Agent"
+      ],
+      "escalation_triggered": false,
+      "escalation_reason": null,
+      "conversation_state": "ongoing",
+      "next_steps": "Request customer identifier to retrieve invoice details and provide personalized charge explanations."
+    },
+    "metadata": {
+      "agent_name": "Voice Support Coordinator",
+      "timestamp": "2024-06-13T23:44:11Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-16T18:44:11.647827",
+  "test_message_used": "Process this request and coordinate sub-agents",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "voice_response": "I'm here to help you understand your latest invoice charges. To assist you more specifically, could you please provide your email address, company name, or HubSpot contact ID? This will help me retrieve your invoice details and give you a complete breakdown of the charges. In the meantime, typical invoices contain line items such as monthly subscription fees, usage charges, taxes, and any applicable discounts, but I\u2019ll be able to clarify everything once I access your account.",
+      "actions_taken": [
+        "Queried knowledge base for invoice explanations",
+        "Attempted to retrieve latest invoice and charge breakdown from customer context"
+      ],
+      "agents_used": [
+        "Knowledge Base Agent",
+        "HubSpot Context Agent"
+      ],
+      "escalation_triggered": false,
+      "escalation_reason": null,
+      "conversation_state": "ongoing",
+      "next_steps": "Request customer identifier to retrieve invoice details and provide personalized charge explanations."
+    },
+    "metadata": {
+      "agent_name": "Voice Support Coordinator",
+      "timestamp": "2024-06-13T23:44:11Z"
+    }
+  },
+  "test_passed": true
+}

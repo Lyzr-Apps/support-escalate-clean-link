@@ -1,0 +1,26 @@
+{
+  "agent_name": "Knowledge Base Agent",
+  "agent_id": "696a8554a5272eccb326d015",
+  "test_message": "How do I upgrade my subscription plan?",
+  "expected_purpose": "assistant",
+  "timestamp": "2026-01-16T18:44:14.065900",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "error",
+    "result": {
+      "answer": "Sorry, I could not find information on upgrading your subscription plan in the current knowledge base. Please contact support for further assistance.",
+      "sources": [],
+      "confidence": 0.0,
+      "related_topics": [
+        "billing procedures",
+        "subscription management"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Knowledge Base Agent",
+      "timestamp": "2024-06-18T20:21:07Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"error\",\n  \"result\": {\n    \"answer\": \"Sorry, I could not find information on upgrading your subscription plan in the current knowledge base. Please contact support for further assistance.\",\n    \"sources\": [],\n    \"confidence\": 0.0,\n    \"related_topics\": [\"billing procedures\", \"subscription management\"]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Knowledge Base Agent\",\n    \"timestamp\": \"2024-06-18T20:21:07Z\"\n  }\n}"
+}

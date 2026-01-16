@@ -1,0 +1,116 @@
+{
+  "workflow": {
+    "name": "Voice Support System",
+    "description": "AI-powered voice support system with knowledge base, CRM integration, and escalation management",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Voice Call Input",
+        "nodeCategory": "input",
+        "position": {"x": 100, "y": 300}
+      },
+      {
+        "id": "voice_coordinator",
+        "type": "Agent",
+        "label": "Voice Support Coordinator",
+        "nodeCategory": "agent",
+        "agentId": "696a86a59ea90559bbf3f28a",
+        "agentType": "manager",
+        "position": {"x": 400, "y": 300}
+      },
+      {
+        "id": "knowledge_agent",
+        "type": "Agent",
+        "label": "Knowledge Base Agent",
+        "nodeCategory": "agent",
+        "agentId": "696a8554a5272eccb326d015",
+        "agentType": "sub-agent",
+        "position": {"x": 700, "y": 100}
+      },
+      {
+        "id": "hubspot_agent",
+        "type": "Agent",
+        "label": "HubSpot Context Agent",
+        "nodeCategory": "agent",
+        "agentId": "696a86679ea90559bbf3f27d",
+        "agentType": "sub-agent",
+        "position": {"x": 700, "y": 300}
+      },
+      {
+        "id": "escalation_agent",
+        "type": "Agent",
+        "label": "Escalation Notifier Agent",
+        "nodeCategory": "agent",
+        "agentId": "696a8684a5272eccb326d028",
+        "agentType": "independent",
+        "position": {"x": 700, "y": 500}
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Voice Response",
+        "nodeCategory": "end",
+        "position": {"x": 1000, "y": 300}
+      }
+    ],
+    "edges": [
+      {"source": "input_node", "target": "voice_coordinator", "label": "Voice Call"},
+      {"source": "voice_coordinator", "target": "knowledge_agent", "label": "Query Documentation"},
+      {"source": "voice_coordinator", "target": "hubspot_agent", "label": "Get Customer Context"},
+      {"source": "voice_coordinator", "target": "escalation_agent", "label": "Escalate (Conditional)"},
+      {"source": "knowledge_agent", "target": "output_node", "label": "Answer"},
+      {"source": "hubspot_agent", "target": "output_node", "label": "Context"},
+      {"source": "escalation_agent", "target": "output_node", "label": "Escalation Sent"}
+    ]
+  },
+  "agents": {
+    "Voice Support Coordinator": {
+      "agent_id": "696a86a59ea90559bbf3f28a",
+      "type": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": ["696a8554a5272eccb326d015", "696a86679ea90559bbf3f27d", "696a8684a5272eccb326d028"]
+    },
+    "Knowledge Base Agent": {
+      "agent_id": "696a8554a5272eccb326d015",
+      "type": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "has_knowledge_base": true,
+      "rag_id": "696a8547091c20f43ed34bf8",
+      "rag_name": "supportdocumentationkbru1x"
+    },
+    "HubSpot Context Agent": {
+      "agent_id": "696a86679ea90559bbf3f27d",
+      "type": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "integrations": ["hubspot"],
+      "actions": ["HUBSPOT_READ_CRM_CONTACT_BY_ID", "HUBSPOT_SEARCH_CONTACTS_BY_CRITERIA"]
+    },
+    "Escalation Notifier Agent": {
+      "agent_id": "696a8684a5272eccb326d028",
+      "type": "independent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "integrations": ["gmail"],
+      "actions": ["GMAIL_SEND_EMAIL"]
+    }
+  },
+  "knowledge_bases": {
+    "Support Documentation KB": {
+      "rag_id": "696a8547091c20f43ed34bf8",
+      "rag_name": "supportdocumentationkbru1x",
+      "description": "Knowledge base containing website content, product documentation, billing procedures, signup processes, and troubleshooting guides"
+    }
+  }
+}
